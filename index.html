@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agrinho 2026 — O Pacto da Terra</title>
+  
+  <!-- CSS Externo -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Fontes e Ícones -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Configuração do Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: { 50: '#f0fdf0', 100: '#dcfce7', 500: '#22c55e', 600: '#16a34a', 700: '#15803d', 800: '#166534', 900: '#0f1a0f', 950: '#080c08' },
+            wolf: { gold: '#d4a017', blue: '#4169e1', red: '#dc2626' }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav-glass fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full border-2 border-wolf-gold flex items-center justify-center group-hover:eye-glow-gold transition-all duration-300">
+          <i data-lucide="moon" class="w-5 h-5 text-wolf-gold"></i>
+        </div>
+        <span class="text-lg font-bold tracking-tight">PACTO DA <span class="text-wolf-gold glow-gold">TERRA</span></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#sobre" class="text-sm font-medium text-gray-400 hover:text-wolf-gold transition-colors">O Pacto</a>
+        <a href="#agricultura" class="text-sm font-medium text-gray-400 hover:text-wolf-gold transition-colors">Agricultura</a>
+        <a href="#mst" class="text-sm font-medium text-gray-400 hover:text-wolf-gold transition-colors">MST</a>
+        <a href="#futuro" class="text-sm font-medium text-gray-400 hover:text-wolf-gold transition-colors">Futuro</a>
+        <a href="#quiz" class="text-sm font-medium text-gray-400 hover:text-wolf-gold transition-colors">Quiz</a>
+        <a href="#acao" class="bg-wolf-gold text-forest-950 px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-yellow-500 transition-colors">Junte-se à Alcatéia</a>
+      </div>
+
+      <!-- Mobile Hamburger -->
+      <button id="menuBtn" class="md:hidden text-gray-400 hover:text-wolf-gold transition-colors">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu fixed inset-y-0 right-0 w-72 bg-forest-950/95 backdrop-blur-xl z-50 border-l border-wolf-gold/10 p-8 flex flex-col gap-6">
+    <button id="closeMenu" class="self-end text-gray-400 hover:text-wolf-gold transition-colors">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+    <a href="#sobre" class="text-lg font-medium text-gray-300 hover:text-wolf-gold transition-colors mobile-link">O Pacto</a>
+    <a href="#agricultura" class="text-lg font-medium text-gray-300 hover:text-wolf-gold transition-colors mobile-link">Agricultura</a>
+    <a href="#mst" class="text-lg font-medium text-gray-300 hover:text-wolf-gold transition-colors mobile-link">MST</a>
+    <a href="#futuro" class="text-lg font-medium text-gray-300 hover:text-wolf-gold transition-colors mobile-link">Futuro</a>
+    <a href="#quiz" class="text-lg font-medium text-gray-300 hover:text-wolf-gold transition-colors mobile-link">Quiz</a>
+    <a href="#acao" class="bg-wolf-gold text-forest-950 px-5 py-3 rounded-full text-sm font-semibold text-center hover:bg-yellow-500 transition-colors mobile-link">Junte-se à Alcatéia</a>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <div class="stars" id="starsContainer"></div>
+    <canvas id="particleCanvas"></canvas>
+    <div class="absolute inset-0 bg-gradient-to-b from-forest-950 via-transparent to-forest-950"></div>
+
+    <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
+      <div class="flex justify-center mb-10">
+        <div class="moon"><div class="crater3"></div></div>
+      </div>
+
+      <div class="inline-flex items-center gap-2 bg-wolf-gold/10 border border-wolf-gold/20 rounded-full px-5 py-2 mb-8">
+        <i data-lucide="sparkles" class="w-4 h-4 text-wolf-gold"></i>
+        <span class="text-sm font-medium text-wolf-gold">Agrinho 2026 — Paraná</span>
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl md:text-7xl font-black tracking-tight leading-[1.05] mb-6">
+        <span class="text-gray-100">O Pacto</span><br>
+        <span class="text-wolf-gold glow-gold">da Terra</span>
+      </h1>
+
+      <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-4 leading-relaxed">
+        Como a alcatéia protege seu território, o povo do campo protege a terra.
+        <span class="text-wolf-gold">Agricultura familiar</span>, <span class="text-wolf-blue">resistência</span> e um <span class="text-emerald-400">futuro sustentável</span>.
+      </p>
+      <p class="text-sm text-gray-500 italic mb-10">"Não somos lobos solitários. Somos alcatéia." — Scott McCall</p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#sobre" class="bg-wolf-gold text-forest-950 px-8 py-4 rounded-full text-base font-semibold hover:bg-yellow-500 transition-all hover:shadow-lg hover:shadow-wolf-gold/20 flex items-center gap-2">
+          <i data-lucide="compass" class="w-5 h-5"></i> Explorar o Pacto
+        </a>
+        <a href="#quiz" class="border border-gray-600 text-gray-300 px-8 py-4 rounded-full text-base font-medium hover:border-wolf-gold hover:text-wolf-gold transition-all flex items-center gap-2">
+          <i data-lucide="brain" class="w-5 h-5"></i> Quiz do Lobinho
+        </a>
+      </div>
+    </div>
+
+    <svg class="absolute bottom-0 left-0 right-0 w-full" viewBox="0 0 1440 200" preserveAspectRatio="none">
+      <path d="M0,200 L0,120 L30,120 L45,60 L60,120 L80,120 L100,40 L120,120 L140,90 L155,50 L170,120 L200,120 L215,70 L230,120 L260,100 L280,30 L300,120 L320,80 L340,120 L360,120 L380,55 L400,120 L430,90 L450,45 L470,120 L500,120 L520,65 L540,120 L560,100 L580,25 L600,120 L630,110 L650,60 L670,120 L700,120 L720,50 L740,120 L760,85 L780,35 L800,120 L830,120 L850,70 L870,120 L900,95 L920,40 L940,120 L970,120 L990,55 L1010,120 L1040,80 L1060,30 L1080,120 L1100,120 L1120,65 L1140,120 L1170,90 L1190,45 L1210,120 L1240,120 L1260,55 L1280,120 L1300,75 L1320,20 L1340,120 L1370,120 L1390,60 L1410,120 L1440,120 L1440,200 Z" fill="#080c08"/>
+    </svg>
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-bounce">
+      <i data-lucide="chevron-down" class="w-6 h-6 text-wolf-gold/60"></i>
+    </div>
+  </section>
+
+  <!-- ===== SOBRE — O PACTO ===== -->
+  <section id="sobre" class="relative py-24 md:py-32 bg-forest-950">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-20 animate-on-scroll">
+        <span class="text-sm font-semibold text-wolf-gold tracking-widest uppercase">O Pacto</span>
+        <h2 class="text-3xl md:text-5xl font-bold mt-4 tracking-tight">Toda alcatéia tem <span class="text-wolf-gold glow-gold">um pacto</span></h2>
+        <div class="claw-mark w-32 mx-auto mt-6"></div>
+        <p class="text-gray-400 mt-8 max-w-2xl mx-auto text-lg leading-relaxed">Em Beacon Hills, os lobos protegem seu território com a força da união. No campo brasileiro, agricultores familiares e trabalhadores rurais fazem o mesmo — protegem a terra que os sustenta com a força da coletividade.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="card-wolf p-8 animate-on-scroll delay-100">
+          <div class="w-16 h-16 rounded-2xl bg-wolf-gold/10 flex items-center justify-center mb-6"><i data-lucide="sprout" class="w-8 h-8 text-wolf-gold"></i></div>
+          <h3 class="text-xl font-bold mb-3 text-wolf-gold">Futuro Sustentável</h3>
+          <p class="text-gray-400 leading-relaxed">Como o lobisomem aprende a conviver com sua natureza, a humanidade precisa aprender a conviver com a terra. Práticas sustentáveis garantem que o ciclo da vida nunca se quebre.</p>
+          <div class="mt-6 flex items-center gap-2 text-wolf-gold text-sm font-medium"><span>Assim como a lua</span><i data-lucide="repeat" class="w-4 h-4"></i><span>tudo se renova</span></div>
+        </div>
+        <div class="card-wolf p-8 animate-on-scroll delay-200">
+          <div class="w-16 h-16 rounded-2xl bg-emerald-500/10 flex items-center justify-center mb-6"><i data-lucide="home" class="w-8 h-8 text-emerald-400"></i></div>
+          <h3 class="text-xl font-bold mb-3 text-emerald-400">Agricultura Familiar</h3>
+          <p class="text-gray-400 leading-relaxed">A alcatéia é a família do lobo. No campo, a família é a base de tudo. 70% dos alimentos que chegam à mesa dos brasileiros vêm da agricultura familiar — a verdadeira alcatéia que alimenta o Brasil.</p>
+          <div class="mt-6 flex items-center gap-2 text-emerald-400 text-sm font-medium"><span>A alcatéia que</span><i data-lucide="heart" class="w-4 h-4"></i><span>alimenta o Brasil</span></div>
+        </div>
+        <div class="card-wolf p-8 animate-on-scroll delay-300">
+          <div class="w-16 h-16 rounded-2xl bg-wolf-blue/10 flex items-center justify-center mb-6"><i data-lucide="shield" class="w-8 h-8 text-wolf-blue"></i></div>
+          <h3 class="text-xl font-bold mb-3 text-wolf-blue">O MST</h3>
+          <p class="text-gray-400 leading-relaxed">Se os True Alpha protegem seu território com convicção, o MST protege a terra com luta e resistência. Desde 1984, milhões de famílias conquistaram território e dignidade pela reforma agrária.</p>
+          <div class="mt-6 flex items-center gap-2 text-wolf-blue text-sm font-medium"><span>Território é</span><i data-lucide="flame" class="w-4 h-4"></i><span>resistência</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== AGRICULTURA FAMILIAR ===== -->
+  <section id="agricultura" class="relative py-24 md:py-32" style="background: linear-gradient(135deg, #080c08, #0f1a0f, #080c08);">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-20 animate-on-scroll">
+        <span class="text-sm font-semibold text-emerald-400 tracking-widest uppercase">Agricultura Familiar</span>
+        <h2 class="text-3xl md:text-5xl font-bold mt-4 tracking-tight">A alcatéia que <span class="text-emerald-400">alimenta</span> o Brasil</h2>
+        <div class="claw-mark w-32 mx-auto mt-6" style="background: linear-gradient(90deg, transparent, #34d399, transparent);"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-20">
+        <div class="animate-on-scroll">
+          <div class="relative rounded-2xl overflow-hidden">
+            <img src="https://picsum.photos/seed/family-farm-field/700/500.jpg" alt="Agricultura familiar" class="w-full h-[400px] object-cover rounded-2xl">
+            <div class="absolute inset-0 bg-gradient-to-t from-forest-950 via-transparent to-transparent"></div>
+            <div class="absolute bottom-6 left-6 right-6">
+              <div class="bg-forest-950/80 backdrop-blur-md rounded-xl p-4 border border-emerald-500/20">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center"><i data-lucide="users" class="w-5 h-5 text-emerald-400"></i></div>
+                  <div>
+                    <p class="text-white font-semibold text-sm">Agricultura Familiar no Brasil</p>
+                    <p class="text-gray-400 text-xs">Fonte: IBGE / Censo Agropecuário</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="animate-on-scroll delay-200">
+          <h3 class="text-2xl md:text-3xl font-bold mb-6">Cada família é um <span class="text-emerald-400">lobo</span> na alcatéia</h3>
+          <p class="text-gray-400 leading-relaxed mb-6">Na série, Scott McCall se torna um True Alpha não pela força, mas pela liderança e cuidado com sua alcatéia. A agricultura familiar funciona da mesma forma — é o trabalho coletivo, o cuidado com a terra e a união familiar que geram força.</p>
+          <p class="text-gray-400 leading-relaxed mb-8">No Paraná, a agricultura familiar é responsável por grande parte da produção de alimentos como feijão, milho, mandioca, hortaliças e leite. São famílias que, como uma alcatéia, dependem umas das outras para sobreviver e prosperar.</p>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-emerald-500/5 border border-emerald-500/15 rounded-xl p-5 text-center"><p class="text-3xl font-bold text-emerald-400">77%</p><p class="text-xs text-gray-400 mt-1">dos estabelecimentos</p></div>
+            <div class="bg-emerald-500/5 border border-emerald-500/15 rounded-xl p-5 text-center"><p class="text-3xl font-bold text-emerald-400">70%</p><p class="text-xs text-gray-400 mt-1">dos alimentos no Brasil</p></div>
+            <div class="bg-emerald-500/5 border border-emerald-500/15 rounded-xl p-5 text-center"><p class="text-3xl font-bold text-emerald-400">10+</p><p class="text-xs text-gray-400 mt-1">milhões de estabelecimentos</p></div>
+            <div class="bg-emerald-500/5 border border-emerald-500/15 rounded-xl p-5 text-center"><p class="text-3xl font-bold text-emerald-400">67%</p><p class="text-xs text-gray-400 mt-1">da mão de obra no campo</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="flip-card h-72 animate-on-scroll" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner h-full">
+            <div class="flip-front card-wolf h-full flex flex-col items-center justify-center p-6 text-center">
+              <div class="text-5xl mb-4">🌽</div><h4 class="font-bold text-lg text-wolf-gold">Milho</h4><p class="text-gray-500 text-sm mt-2">Clique para revelar</p>
+            </div>
+            <div class="flip-back card-wolf h-full flex flex-col justify-center p-6" style="background: rgba(212,160,23,0.08); border-color: rgba(212,160,23,0.3);">
+              <h4 class="font-bold text-wolf-gold mb-2">Milho</h4><p class="text-gray-300 text-sm leading-relaxed">Base da alimentação brasileira, o milho é cultivado por milhares de famílias no Paraná. Da pamonha ao fubá, ele está no DNA do campo.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card h-72 animate-on-scroll delay-100" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner h-full">
+            <div class="flip-front card-wolf h-full flex flex-col items-center justify-center p-6 text-center">
+              <div class="text-5xl mb-4">🫘</div><h4 class="font-bold text-lg text-emerald-400">Feijão</h4><p class="text-gray-500 text-sm mt-2">Clique para revelar</p>
+            </div>
+            <div class="flip-back card-wolf h-full flex flex-col justify-center p-6" style="background: rgba(52,211,153,0.08); border-color: rgba(52,211,153,0.3);">
+              <h4 class="font-bold text-emerald-400 mb-2">Feijão</h4><p class="text-gray-300 text-sm leading-relaxed">A agricultura familiar produz a maior parte do feijão consumido no Brasil, garantindo soberania alimentar.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card h-72 animate-on-scroll delay-200" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner h-full">
+            <div class="flip-front card-wolf h-full flex flex-col items-center justify-center p-6 text-center">
+              <div class="text-5xl mb-4">🥛</div><h4 class="font-bold text-lg text-wolf-blue">Leite</h4><p class="text-gray-500 text-sm mt-2">Clique para revelar</p>
+            </div>
+            <div class="flip-back card-wolf h-full flex flex-col justify-center p-6" style="background: rgba(65,105,225,0.08); border-color: rgba(65,105,225,0.3);">
+              <h4 class="font-bold text-wolf-blue mb-2">Leite</h4><p class="text-gray-300 text-sm leading-relaxed">A pecuária leiteira é uma das principais atividades da agricultura familiar no Paraná, segundo maior produtor de leite do Brasil.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card h-72 animate-on-scroll delay-300" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner h-full">
+            <div class="flip-front card-wolf h-full flex flex-col items-center justify-center p-6 text-center">
+              <div class="text-5xl mb-4">🥬</div><h4 class="font-bold text-lg text-red-400">Hortaliças</h4><p class="text-gray-500 text-sm mt-2">Clique para revelar</p>
+            </div>
+            <div class="flip-back card-wolf h-full flex flex-col justify-center p-6" style="background: rgba(220,38,38,0.08); border-color: rgba(220,38,38,0.3);">
+              <h4 class="font-bold text-red-400 mb-2">Hortaliças</h4><p class="text-gray-300 text-sm leading-relaxed">A diversidade da agricultura familiar garante alimentos frescos e saudáveis nas feiras do Paraná.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MST ===== -->
+  <section id="mst" class="relative py-24 md:py-32 bg-forest-950">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-20 animate-on-scroll">
+        <span class="text-sm font-semibold text-wolf-blue tracking-widest uppercase">Movimento dos Trabalhadores Rurais Sem Terra</span>
+        <h2 class="text-3xl md:text-5xl font-bold mt-4 tracking-tight">Defendendo o <span class="text-wolf-blue glow-blue">território</span></h2>
+        <div class="claw-mark w-32 mx-auto mt-6" style="background: linear-gradient(90deg, transparent, #4169e1, transparent);"></div>
+        <p class="text-gray-400 mt-8 max-w-2xl mx-auto text-lg leading-relaxed">Em Teen Wolf, o conceito de território é tudo. Um Alpha defende suas terras com a própria vida. Para os Sem Terra, o território é a própria sobrevivência.</p>
+      </div>
+
+      <div class="relative max-w-4xl mx-auto">
+        <div class="timeline-line"></div>
+        <div class="relative flex flex-col md:flex-row items-center mb-16 animate-on-scroll">
+          <div class="md:w-1/2 md:pr-12 md:text-right mb-4 md:mb-0 ml-14 md:ml-0">
+            <span class="text-wolf-blue font-bold text-lg">1984</span><h4 class="text-xl font-bold mt-1">O Nascimento do Movimento</h4>
+            <p class="text-gray-400 text-sm mt-2 leading-relaxed">O encontro em Cascavel (PR) transformou a história do campo brasileiro. Trabalhadores sem terra se organizaram pela primeira vez.</p>
+          </div>
+          <div class="absolute left-5 md:left-1/2 md:-translate-x-1/2 w-10 h-10 rounded-full bg-wolf-blue/20 border-2 border-wolf-blue flex items-center justify-center z-10"><i data-lucide="flag" class="w-4 h-4 text-wolf-blue"></i></div>
+          <div class="md:w-1/2 md:pl-12"></div>
+        </div>
+        <div class="relative flex flex-col md:flex-row items-center mb-16 animate-on-scroll">
+          <div class="md:w-1/2 md:pr-12"></div>
+          <div class="absolute left-5 md:left-1/2 md:-translate-x-1/2 w-10 h-10 rounded-full bg-wolf-blue/20 border-2 border-wolf-blue flex items-center justify-center z-10"><i data-lucide="users" class="w-4 h-4 text-wolf-blue"></i></div>
+          <div class="md:w-1/2 md:pl-12 ml-14 md:ml-0">
+            <span class="text-wolf-blue font-bold text-lg">1990s</span><h4 class="text-xl font-bold mt-1">A Alcatéia Cresce</h4>
+            <p class="text-gray-400 text-sm mt-2 leading-relaxed">O movimento se espalhou como o poder de um Alpha True — não pela coerção, mas pelo exemplo.</p>
+          </div>
+        </div>
+        <div class="relative flex flex-col md:flex-row items-center mb-16 animate-on-scroll">
+          <div class="md:w-1/2 md:pr-12 md:text-right mb-4 md:mb-0 ml-14 md:ml-0">
+            <span class="text-wolf-blue font-bold text-lg">2000s</span><h4 class="text-xl font-bold mt-1">Educação e Cooperativas</h4>
+            <p class="text-gray-400 text-sm mt-2 leading-relaxed">Como Deaton ensina Scott a controlar seu poder, o MST investiu em educação. Mais de 1.500 escolas foram construídas em assentamentos.</p>
+          </div>
+          <div class="absolute left-5 md:left-1/2 md:-translate-x-1/2 w-10 h-10 rounded-full bg-wolf-blue/20 border-2 border-wolf-blue flex items-center justify-center z-10"><i data-lucide="book-open" class="w-4 h-4 text-wolf-blue"></i></div>
+          <div class="md:w-1/2 md:pl-12"></div>
+        </div>
+        <div class="relative flex flex-col md:flex-row items-center animate-on-scroll">
+          <div class="md:w-1/2 md:pr-12"></div>
+          <div class="absolute left-5 md:left-1/2 md:-translate-x-1/2 w-10 h-10 rounded-full bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center z-10"><i data-lucide="leaf" class="w-4 h-4 text-emerald-400"></i></div>
+          <div class="md:w-1/2 md:pl-12 ml-14 md:ml-0">
+            <span class="text-emerald-400 font-bold text-lg">2026</span><h4 class="text-xl font-bold mt-1">Futuro Sustentável</h4>
+            <p class="text-gray-400 text-sm mt-2 leading-relaxed">Hoje, o MST é referência em agroecologia e produção orgânica, apontando o caminho para um futuro sustentável.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20">
+        <div class="card-alpha p-6 text-center animate-on-scroll"><p class="text-3xl font-bold text-wolf-blue">40+</p><p class="text-gray-400 text-sm mt-2">anos de luta</p></div>
+        <div class="card-alpha p-6 text-center animate-on-scroll delay-100"><p class="text-3xl font-bold text-wolf-blue">1.5M</p><p class="text-gray-400 text-sm mt-2">pessoas assentadas</p></div>
+        <div class="card-alpha p-6 text-center animate-on-scroll delay-200"><p class="text-3xl font-bold text-wolf-blue">1.500+</p><p class="text-gray-400 text-sm mt-2">escolas nos assentamentos</p></div>
+        <div class="card-alpha p-6 text-center animate-on-scroll delay-300"><p class="text-3xl font-bold text-wolf-blue">450+</p><p class="text-gray-400 text-sm mt-2">cooperativas</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FUTURO SUSTENTÁVEL ===== -->
+  <section id="futuro" class="relative py-24 md:py-32" style="background: linear-gradient(135deg, #080c08, #0a1520, #080c08);">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-20 animate-on-scroll">
+        <span class="text-sm font-semibold text-emerald-400 tracking-widest uppercase">Futuro Sustentável</span>
+        <h2 class="text-3xl md:text-5xl font-bold mt-4 tracking-tight">A <span class="text-emerald-400">transformação</span> que o mundo precisa</h2>
+        <div class="claw-mark w-32 mx-auto mt-6" style="background: linear-gradient(90deg, transparent, #34d399, transparent);"></div>
+        <p class="text-gray-400 mt-8 max-w-2xl mx-auto text-lg leading-relaxed">O lobisomem não escolhe ser mordido, mas escolhe o que fará com seu poder. Nós também não escolhemos a crise climática — mas escolhemos como responder a ela.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
+        <div class="card-wolf p-8 animate-on-scroll group">
+          <div class="overflow-hidden rounded-xl mb-6"><img src="https://picsum.photos/seed/agroecology-garden/500/300.jpg" alt="Agroecologia" class="w-full h-48 object-cover transition-transform duration-700 group-hover:scale-110"></div>
+          <div class="flex items-center gap-3 mb-3"><div class="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center"><i data-lucide="leaf" class="w-4 h-4 text-emerald-400"></i></div><h4 class="font-bold text-emerald-400">Agroecologia</h4></div>
+          <p class="text-gray-400 text-sm leading-relaxed">Produzir sem agredir a natureza. Como o lobo que aprende a controlar o instinto, a agroecologia ensina a produzir respeitando os ciclos naturais.</p>
+        </div>
+        <div class="card-wolf p-8 animate-on-scroll delay-100 group">
+          <div class="overflow-hidden rounded-xl mb-6"><img src="https://picsum.photos/seed/organic-seeds/500/300.jpg" alt="Sementes crioulas" class="w-full h-48 object-cover transition-transform duration-700 group-hover:scale-110"></div>
+          <div class="flex items-center gap-3 mb-3"><div class="w-8 h-8 rounded-lg bg-wolf-gold/10 flex items-center justify-center"><i data-lucide="flower-2" class="w-4 h-4 text-wolf-gold"></i></div><h4 class="font-bold text-wolf-gold">Sementes Crioulas</h4></div>
+          <p class="text-gray-400 text-sm leading-relaxed">Preservar as sementes é preservar a memória. Como os druidas guardam o conhecimento sobrenatural, os agricultores guardam a biodiversidade.</p>
+        </div>
+        <div class="card-wolf p-8 animate-on-scroll delay-200 group">
+          <div class="overflow-hidden rounded-xl mb-6"><img src="https://picsum.photos/seed/solar-panel-rural/500/300.jpg" alt="Energia renovável" class="w-full h-48 object-cover transition-transform duration-700 group-hover:scale-110"></div>
+          <div class="flex items-center gap-3 mb-3"><div class="w-8 h-8 rounded-lg bg-yellow-500/10 flex items-center justify-center"><i data-lucide="sun" class="w-4 h-4 text-yellow-400"></i></div><h4 class="font-bold text-yellow-400">Energia Renovável</h4></div>
+          <p class="text-gray-400 text-sm leading-relaxed">A energia do sol, como a lua para o lobisomem, é a nossa maior fonte de poder. Painéis solares reduzem custos e protegem o meio ambiente.</p>
+        </div>
+        <div class="card-wolf p-8 animate-on-scroll group">
+          <div class="overflow-hidden rounded-xl mb-6"><img src="https://picsum.photos/seed/water-conservation/500/300.jpg" alt="Manejo da água" class="w-full h-48 object-cover transition-transform duration-700 group-hover:scale-110"></div>
+          <div class="flex items-center gap-3 mb-3"><div class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center"><i data-lucide="droplets" class="w-4 h-4 text-blue-400"></i></div><h4 class="font-bold text-blue-400">Manejo da Água</h4></div>
+          <p class="text-gray-400 text-sm leading-relaxed">A água é tão preciosa quanto o poder de um Alpha. Cisternas e irrigação eficiente garantem que a vida continue fluindo.</p>
+        </div>
+        <div class="card-wolf p-8 animate-on-scroll delay-100 group">
+          <div class="overflow-hidden rounded-xl mb-6"><img src="https://picsum.photos/seed/composting-soil/500/300.jpg" alt="Compostagem" class="w-full h-48 object-cover transition-transform duration-700 group-hover:scale-110"></div>
+          <div class="flex items-center gap-3 mb-3"><div class="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center"><i data-lucide="recycle" class="w-4 h-4 text-amber-400"></i></div><h4 class="font-bold text-amber-400">Compostagem</h4></div>
+          <p class="text-gray-400 text-sm leading-relaxed">Da decomposição nasce a vida. Como a transformação do lobisomem, a compostagem transforma resíduos em adubo — morte que gera vida.</p>
+        </div>
+        <div class="card-wolf p-8 animate-on-scroll delay-200 group">
+          <div class="overflow-hidden rounded-xl mb-6"><img src="https://picsum.photos/seed/reforestation-trees/500/300.jpg" alt="Reflorestamento" class="w-full h-48 object-cover transition-transform duration-700 group-hover:scale-110"></div>
+          <div class="flex items-center gap-3 mb-3"><div class="w-8 h-8 rounded-lg bg-green-500/10 flex items-center justify-center"><i data-lucide="trees" class="w-4 h-4 text-green-400"></i></div><h4 class="font-bold text-green-400">Reflorestamento</h4></div>
+          <p class="text-gray-400 text-sm leading-relaxed">O Nemeton é a árvore sagrada de Beacon Hills. No campo, as árvores são nosso Nemeton — sem elas, o equilíbrio se perde.</p>
+        </div>
+      </div>
+
+      <div class="card-wolf p-8 md:p-12 animate-on-scroll">
+        <h3 class="text-2xl font-bold mb-8 text-center"><span class="text-wolf-gold">Metas</span> para o Futuro Sustentável</h3>
+        <div class="space-y-6">
+          <div>
+            <div class="flex justify-between mb-2"><span class="text-sm text-gray-300">Agroecologia nos assentamentos</span><span class="text-sm text-wolf-gold font-semibold">72%</span></div>
+            <div class="w-full h-3 bg-forest-900 rounded-full overflow-hidden"><div class="progress-fill h-full bg-gradient-to-r from-wolf-gold to-yellow-400 rounded-full" style="width: 0%;" data-width="72%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-2"><span class="text-sm text-gray-300">Uso de sementes crioulas</span><span class="text-sm text-emerald-400 font-semibold">58%</span></div>
+            <div class="w-full h-3 bg-forest-900 rounded-full overflow-hidden"><div class="progress-fill h-full bg-gradient-to-r from-emerald-500 to-emerald-300 rounded-full" style="width: 0%;" data-width="58%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-2"><span class="text-sm text-gray-300">Energia renovável no campo</span><span class="text-sm text-blue-400 font-semibold">35%</span></div>
+            <div class="w-full h-3 bg-forest-900 rounded-full overflow-hidden"><div class="progress-fill h-full bg-gradient-to-r from-blue-500 to-blue-300 rounded-full" style="width: 0%;" data-width="35%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-2"><span class="text-sm text-gray-300">Preservação de nascentes</span><span class="text-sm text-green-400 font-semibold">45%</span></div>
+            <div class="w-full h-3 bg-forest-900 rounded-full overflow-hidden"><div class="progress-fill h-full bg-gradient-to-r from-green-500 to-green-300 rounded-full" style="width: 0%;" data-width="45%"></div></div>
+          </div>
+        </div>
+        <p class="text-center text-gray-500 text-sm mt-8 italic">"O poder de mudar o futuro está nas nossas mãos — como a primeira lua cheia de um novo lobo."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== QUIZ ===== -->
+  <section id="quiz" class="relative py-24 md:py-32 bg-forest-950">
+    <div class="max-w-3xl mx-auto px-6">
+      <div class="text-center mb-12 animate-on-scroll">
+        <span class="text-sm font-semibold text-wolf-gold tracking-widest uppercase">Teste seu conhecimento</span>
+        <h2 class="text-3xl md:text-5xl font-bold mt-4 tracking-tight">Quiz do <span class="text-wolf-gold glow-gold">Lobinho</span></h2>
+        <div class="claw-mark w-32 mx-auto mt-6"></div>
+        <p class="text-gray-400 mt-6">Você tem o instinto de um True Alpha? Descubra!</p>
+      </div>
+
+      <div id="quizContainer" class="card-wolf p-8 md:p-12 animate-on-scroll">
+        <div class="flex items-center justify-between mb-8">
+          <span class="text-sm text-gray-400">Pergunta <span id="qCurrent">1</span> de <span id="qTotal">5</span></span>
+          <div class="flex items-center gap-2"><i data-lucide="trophy" class="w-4 h-4 text-wolf-gold"></i><span class="text-sm text-wolf-gold font-semibold"><span id="score">0</span>/5</span></div>
+        </div>
+        <div class="w-full h-2 bg-forest-900 rounded-full mb-8 overflow-hidden"><div id="quizProgress" class="h-full bg-wolf-gold rounded-full transition-all duration-500" style="width: 20%"></div></div>
+        <h3 id="questionText" class="text-xl font-bold mb-8"></h3>
+        <div id="optionsContainer" class="space-y-3"></div>
+        <div id="feedback" class="mt-6 p-4 rounded-xl hidden"></div>
+        <button id="nextBtn" class="mt-6 bg-wolf-gold text-forest-950 px-6 py-3 rounded-full font-semibold hover:bg-yellow-500 transition-colors hidden items-center gap-2">Próxima Pergunta <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+      </div>
+
+      <div id="quizResult" class="card-wolf p-8 md:p-12 text-center hidden">
+        <div class="pack-symbol mx-auto mb-8"><i data-lucide="trophy" class="w-8 h-8 text-wolf-gold"></i></div>
+        <h3 class="text-3xl font-bold mb-4">Resultado</h3>
+        <p id="resultText" class="text-xl text-gray-300 mb-2"></p>
+        <p id="resultDesc" class="text-gray-400 mb-8"></p>
+        <button onclick="resetQuiz()" class="bg-wolf-gold text-forest-950 px-8 py-3 rounded-full font-semibold hover:bg-yellow-500 transition-colors">Jogar Novamente</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CALL TO ACTION ===== -->
+  <section id="acao" class="relative py-24 md:py-32" style="background: linear-gradient(135deg, #080c08, #1a0f00, #080c08);">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <div class="animate-on-scroll">
+        <div class="pack-symbol mx-auto mb-10">
+          <svg viewBox="0 0 60 60" class="w-10 h-10" fill="none"><circle cx="30" cy="18" r="8" stroke="#d4a017" stroke-width="2"/><path d="M18 28 C18 28, 22 50, 30 50 C38 50, 42 28, 42 28" stroke="#d4a017" stroke-width="2" fill="none"/></svg>
+        </div>
+        <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-6">Junte-se à <span class="text-wolf-gold glow-gold">Alcatéia</span></h2>
+        <p class="text-gray-400 text-lg leading-relaxed max-w-2xl mx-auto mb-10">Nenhum lobo sobrevive sozinho. O futuro sustentável depende de cada um de nós — agricultores, estudantes, cidadãos.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12">
+          <div class="card-wolf p-6 cursor-pointer group" id="pact1" onclick="signPact(1)">
+            <div class="w-12 h-12 rounded-full bg-emerald-500/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-emerald-500/20 transition-colors"><i data-lucide="leaf" class="w-6 h-6 text-emerald-400"></i></div>
+            <h4 class="font-bold mb-2 text-emerald-400">Pacto Verde</h4><p class="text-gray-500 text-sm">Comprometa-se com práticas sustentáveis</p><div class="mt-4 text-xs text-gray-600">Clique para assinar</div>
+          </div>
+          <div class="card-wolf p-6 cursor-pointer group" id="pact2" onclick="signPact(2)">
+            <div class="w-12 h-12 rounded-full bg-wolf-gold/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-wolf-gold/20 transition-colors"><i data-lucide="hand-heart" class="w-6 h-6 text-wolf-gold"></i></div>
+            <h4 class="font-bold mb-2 text-wolf-gold">Pacto Solidário</h4><p class="text-gray-500 text-sm">Apoie a agricultura familiar</p><div class="mt-4 text-xs text-gray-600">Clique para assinar</div>
+          </div>
+          <div class="card-wolf p-6 cursor-pointer group" id="pact3" onclick="signPact(3)">
+            <div class="w-12 h-12 rounded-full bg-wolf-blue/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-wolf-blue/20 transition-colors"><i data-lucide="megaphone" class="w-6 h-6 text-wolf-blue"></i></div>
+            <h4 class="font-bold mb-2 text-wolf-blue">Pacto Ativo</h4><p class="text-gray-500 text-sm">Conscientize sua comunidade</p><div class="mt-4 text-xs text-gray-600">Clique para assinar</div>
+          </div>
+        </div>
+        <div class="inline-flex items-center gap-3 bg-wolf-gold/10 border border-wolf-gold/20 rounded-full px-6 py-3">
+          <i data-lucide="paw-print" class="w-5 h-5 text-wolf-gold"></i>
+          <span class="text-wolf-gold font-semibold"><span id="pactCount">0</span>/3 pactos assinados</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="bg-forest-950 border-t border-wolf-gold/10 py-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full border-2 border-wolf-gold flex items-center justify-center"><i data-lucide="moon" class="w-5 h-5 text-wolf-gold"></i></div>
+            <span class="text-lg font-bold">PACTO DA <span class="text-wolf-gold">TERRA</span></span>
+          </div>
+          <p class="text-gray-500 text-sm leading-relaxed">Projeto desenvolvido para o concurso Agrinho 2026 — Paraná. Conectando o tema "Futuro Sustentável, Agricultura Familiar e o MST" com o universo de Teen Wolf.</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-wolf-gold mb-4">Navegação</h4>
+          <div class="flex flex-col gap-2">
+            <a href="#sobre" class="text-gray-500 text-sm hover:text-wolf-gold transition-colors">O Pacto</a>
+            <a href="#agricultura" class="text-gray-500 text-sm hover:text-wolf-gold transition-colors">Agricultura Familiar</a>
+            <a href="#mst" class="text-gray-500 text-sm hover:text-wolf-gold transition-colors">MST</a>
+            <a href="#futuro" class="text-gray-500 text-sm hover:text-wolf-gold transition-colors">Futuro Sustentável</a>
+            <a href="#quiz" class="text-gray-500 text-sm hover:text-wolf-gold transition-colors">Quiz</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-bold text-wolf-gold mb-4">Referências</h4>
+          <div class="flex flex-col gap-2">
+            <span class="text-gray-500 text-sm">IBGE — Censo Agropecuário</span>
+            <span class="text-gray-500 text-sm">MST — Movimento dos Trabalhadores Rurais</span>
+            <span class="text-gray-500 text-sm">EMATER — Paraná</span>
+            <span class="text-gray-500 text-sm">Teen Wolf — MTV/Paramount+</span>
+          </div>
+        </div>
+      </div>
+      <div class="claw-mark w-full mb-8" style="background: linear-gradient(90deg, transparent, rgba(212,160,23,0.3), transparent);"></div>
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-gray-600 text-sm">© 2026 Agrinho — Educação Digital do Paraná.</p>
+        <p class="text-gray-600 text-sm italic">"Somos a alcatéia que o Brasil precisa." 🐺🌙</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== TOAST ===== -->
+  <div id="toast" class="toast">
+    <div class="flex items-center gap-3">
+      <i data-lucide="check-circle" class="w-5 h-5 text-wolf-gold"></i>
+      <span id="toastMsg" class="text-sm text-gray-200"></span>
+    </div>
+  </div>
+
+  <!-- JS Externo -->
+  <script src="script.js"></script>
+</body>
+</html>
